@@ -1,0 +1,17 @@
+.footer {
+  background: #0b1120;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  animation: footerUp 1s ease forwards;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 15px;
+}
+
+@keyframes footerUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}

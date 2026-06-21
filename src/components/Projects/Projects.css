@@ -1,0 +1,213 @@
+.portfolio-section {
+  padding: 40px 30px;
+  background: #f9f9f9;
+  min-height: 100vh;
+  animation: slideUp 1s ease forwards;
+}
+
+.portfolio-section h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.portfolio-section .underline {
+  border: none;
+  border-bottom: 4px solid #15a8db;
+  width: 100px;
+  margin: 8px 0 18px 0;
+  animation: underlineGrow 1s ease forwards;
+}
+
+.portfolio-section p {
+  color: #000;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Filter Buttons */
+.filter-menu {
+  text-align: center;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  margin: 0 12px;
+  color: #444;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-bottom 0.3s;
+  font-family: "Poppins", sans-serif;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: #00a0e9;
+  border-bottom: 2px solid #00a0e9;
+}
+
+/* Grid */
+.portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  
+}
+
+/* Card */
+.portfolio-item {
+  position: relative;
+  width: 300px;
+  height: 260px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.327);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.portfolio-item.hovered {
+  transform: translateY(-5px);
+  animation: pulse 0.4s ease;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.overlay.visible {
+  opacity: 1;
+}
+
+.overlay h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  color: #ddd;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-row .btn {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.btn {
+  padding: 9px 18px;
+  background: #00a0e9;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 5px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+  background: #007bb5;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes underlineGrow {
+  from { width: 0; }
+  to { width: 100px; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    gap: 16px;
+  }
+
+  .portfolio-item {
+    width: 280px;
+    height: 240px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .portfolio-section {
+    padding: 30px 16px;
+  }
+
+  .portfolio-item {
+    width: 100%;
+    max-width: 340px;
+    height: 220px;
+  }
+
+  .filter-btn {
+    margin: 0 6px;
+    font-size: 13px;
+  }
+}
